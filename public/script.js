@@ -4,7 +4,7 @@ const todoList = document.getElementById("todoList");
 
 async function fetchTodos() {
   try {
-    const response = await fetch("/todos");
+    const response = await fetch("/api/todos");
     if (!response.ok) {
       console.error("failed to fetch todos");
     }
@@ -31,7 +31,7 @@ async function fetchTodos() {
 // Add new todo
 async function addTodo(task) {
   try {
-    await fetch("/todos", {
+    await fetch("/api/todos", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -53,7 +53,7 @@ async function editTodo(id) {
   li.querySelector('button').textContent = 'Save';
   li.querySelector('button').onclick = async function() {
       const updatedTask = input.value;
-      await fetch(`/todos/${id}`, {
+      await fetch(`/api/todos/${id}`, {
           method: 'PUT',
           headers: {
               'Content-Type': 'application/json',
@@ -66,7 +66,7 @@ async function editTodo(id) {
 
 // Delete a todo
 async function deleteTodo(id) {
-  await fetch(`/todos/${id}`, {
+  await fetch(`/api/todos/${id}`, {
     method: "DELETE",
   });
   fetchTodos();
