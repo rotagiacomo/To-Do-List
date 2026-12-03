@@ -24,8 +24,8 @@ app.put("/api/todos/:id", async (c) => {
     const id = c.req.param("id");
     const body = await c.req.json();
     await c.env.DB
-    .prepare("UPDATE todos SET task = ?, completed = ? WHERE id = ?")
-    .bind(body.task, body.completed, id)
+    .prepare("UPDATE todos SET task = ?, completed = ?, updated_at = ? WHERE id = ?")
+    .bind(body.task, body.completed, body.updated_at, id)
     .run();
     return c.json({ message: "Task aggiornato" });
 });
